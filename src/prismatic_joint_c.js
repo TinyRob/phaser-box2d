@@ -20,6 +20,7 @@ import {
     b2Solve22,
     b2Sub,
     b2TransformPoint,
+    b2UnwindAngle,
     b2Vec2
 } from './include/math_functions_h.js';
 import { b2BodyState, b2GetBodyTransform } from './include/body_h.js';
@@ -457,6 +458,7 @@ export function b2PreparePrismaticJoint(base, context)
     joint.axisA = b2RotateVector(qA, joint.localAxisA);
     joint.deltaCenter = b2Sub(bodySimB.center, bodySimA.center);
     joint.deltaAngle = b2RelativeAngle(qB, qA) - joint.referenceAngle;
+    joint.deltaAngle = b2UnwindAngle(joint.deltaAngle);
 
     const rA = joint.anchorA;
     const rB = joint.anchorB;

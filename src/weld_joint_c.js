@@ -18,6 +18,7 @@ import {
     b2RotateVector,
     b2Solve22,
     b2Sub,
+    b2UnwindAngle,
     b2Vec2
 } from './include/math_functions_h.js';
 
@@ -241,6 +242,7 @@ export function b2PrepareWeldJoint(base, context)
     joint.anchorB = b2RotateVector(qB, b2Sub(base.localOriginAnchorB, bodySimB.localCenter));
     joint.deltaCenter = b2Sub(bodySimB.center, bodySimA.center);
     joint.deltaAngle = b2RelativeAngle(qB, qA) - joint.referenceAngle;
+    joint.deltaAngle = b2UnwindAngle(joint.deltaAngle);
 
     const ka = iA + iB;
     joint.axialMass = ka > 0.0 ? 1.0 / ka : 0.0;
